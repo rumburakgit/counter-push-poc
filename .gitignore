@@ -1,0 +1,13 @@
+# Java / Maven
+backend/target/
+
+# Environment / secrets
+backend/src/main/resources/.env
+
+# Node
+node-sse-reader/node_modules/
+vue-counter-reader/node_modules/
+vue-counter-reader/dist/
+
+# OS
+.DS_Store

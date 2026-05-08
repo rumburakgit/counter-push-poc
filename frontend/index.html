@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push Counter PoC</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f0f;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 2rem;
+        }
+        h1 { font-size: 2rem; letter-spacing: 0.05em; color: #fff; }
+        p { color: #888; font-size: 0.95rem; text-align: center; max-width: 480px; }
+        .cards {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .card {
+            background: #1a1a1a;
+            border: 1px solid #2e2e2e;
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s, transform 0.1s;
+            min-width: 180px;
+        }
+        .card:hover {
+            border-color: #555;
+            transform: translateY(-2px);
+        }
+        .card .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+        .card .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .card .desc { font-size: 0.8rem; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Push Counter PoC</h1>
+    <p>Real-time push od serwera do klienta bez pollingu — oparty na SSE (Server-Sent Events).</p>
+    <div class="cards">
+        <a href="writer.html" class="card">
+            <div class="icon">✏️</div>
+            <div class="title">Klient A — Writer</div>
+            <div class="desc">Dodaje +1 do licznika</div>
+        </a>
+        <a href="reader.html" class="card">
+            <div class="icon">👁️</div>
+            <div class="title">Klient B — Reader</div>
+            <div class="desc">Obserwuje licznik w czasie rzeczywistym</div>
+        </a>
+    </div>
+</body>
+</html>

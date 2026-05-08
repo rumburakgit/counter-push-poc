@@ -1,0 +1,14 @@
+{
+  "name": "sse-counter-reader",
+  "version": "1.0.0",
+  "description": "SSE terminal dashboard client for counter-push-poc",
+  "type": "module",
+  "main": "reader.js",
+  "scripts": {
+    "start": "node reader.js"
+  },
+  "dependencies": {
+    "eventsource": "^2.0.2",
+    "blessed": "^0.1.81"
+  }
+}

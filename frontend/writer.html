@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writer — Push Counter</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f0f;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            gap: 1.5rem;
+        }
+        h1 { font-size: 1.4rem; color: #888; letter-spacing: 0.05em; }
+        #counter-display {
+            font-size: 6rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            min-width: 3ch;
+            text-align: center;
+        }
+        #btn {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding: 0.75rem 2.5rem;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        #btn:hover { background: #1d4ed8; }
+        #btn:active { transform: scale(0.97); }
+        #btn:disabled { background: #333; color: #666; cursor: default; }
+        #status { font-size: 0.8rem; color: #555; }
+        a { color: #555; font-size: 0.8rem; text-decoration: none; }
+        a:hover { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Klient A — Writer</h1>
+    <div id="counter-display">—</div>
+    <button id="btn" onclick="increment()">+1</button>
+    <span id="status"></span>
+    <a href="index.html">← powrót</a>
+
+    <script>
+        const API = 'http://localhost:8080/api/counter';
+
+        async function loadCurrent() {
+            try {
+                const res = await fetch(API);
+                const data = await res.json();
+                document.getElementById('counter-display').textContent = data.value;
+            } catch {
+                document.getElementById('status').textContent = 'Brak połączenia z backendem';
+            }
+        }
+
+        async function increment() {
+            const btn = document.getElementById('btn');
+            const status = document.getElementById('status');
+            btn.disabled = true;
+            try {
+                const res = await fetch(`${API}/increment`, { method: 'POST' });
+                const data = await res.json();
+                document.getElementById('counter-display').textContent = data.value;
+                status.textContent = '';
+            } catch {
+                status.textContent = 'Błąd — sprawdź czy backend działa';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        loadCurrent();
+    </script>
+</body>
+</html>
